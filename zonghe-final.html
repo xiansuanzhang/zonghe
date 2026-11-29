@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>综合体检</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="综合体检">
+<meta property="og:description" content="22 道题，一次查清你的事业、恋爱和财运">
+<meta property="og:url" content="https://xiansuanzhang.github.io/zonghe/">
+<meta property="og:image" content="https://xiansuanzhang.github.io/zonghe/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+--paper:#fcfcf6;
+--ink:#141414;
+--ink-soft:#3d3d3d;
+--line:#141414;
+--line-thin:#9a9a8e;
+--red:#c0272d;
+--mono:"IBM Plex Mono",ui-monospace,monospace;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{ touch-action:manipulation;}
+body{
+margin:0; background:var(--paper); color:var(--ink);
+font-family:var(--sans); font-size:16px; line-height:1.6;
+touch-action:manipulation;
+}
+button{ font-family:inherit; cursor:pointer; touch-action:manipulation;}
+.mono{ font-family:var(--mono); font-variant-numeric:tabular-nums;}
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 48px;}
+.sheet{
+border:1.5px solid var(--line);
+padding:26px 22px 30px;
+background:var(--paper);
+}
+@media (max-width:480px){.sheet{ padding:20px 16px 24px;}}
+
+/* ---------- Report head (shared) ---------- */
+.report-head{
+display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+}
+.rh-title{ font-size:20px; font-weight:900; letter-spacing:.15em; white-space:nowrap;}
+.rh-dept{ font-size:13px; color:var(--ink-soft); letter-spacing:.25em; white-space:nowrap;}
+.rh-en{
+font-family:var(--mono); font-size:11.5px; letter-spacing:.18em;
+color:var(--line-thin); margin:3px 0 0; text-align:left;
+}
+.rh-proj{ font-size:14.5px; font-weight:700; letter-spacing:.12em; margin:10px 0 0;}
+
+/* ---------- Motifs ---------- */
+.scan{ display:block; width:100%; height:42px; margin-top:12px;}
+.barcode-strip{
+height:20px; opacity:.85;
+background: repeating-linear-gradient(90deg,
+var(--ink) 0 2px, transparent 2px 5px,
+var(--ink) 5px 6px, transparent 6px 10px,
+var(--ink) 10px 13px, transparent 13px 16px,
+var(--ink) 16px 17px, transparent 17px 22px,
+var(--ink) 22px 25px, transparent 25px 28px,
+var(--ink) 28px 29px, transparent 29px 33px);
+}
+.ecg{ display:block; width:100%; height:26px;}
+.ecg path{
+fill:none; stroke:var(--red); stroke-width:1.6;
+stroke-linejoin:round; stroke-linecap:round;
+}
+.kline{ display:block; width:100%; height:34px;}
+.kline .wick{ stroke-width:1.6;}
+.kline .up{ fill:var(--red); stroke:var(--red);}
+.kline .dn{ fill:var(--ink); stroke:var(--ink);}
+.kline .base{ stroke:var(--line-thin); stroke-width:1;}
+
+/* ---------- Cover ---------- */
+h1.cover-title{
+font-size:56px; font-weight:900; letter-spacing:.08em;
+margin:18px 0 6px; line-height:1.15;
+}
+.cover-sub{ font-size:16px; color:var(--ink-soft); margin:0 0 22px;}
+table.info{ width:100%; border-collapse:collapse; margin:0 0 26px;}
+table.info th, table.info td{
+border:1px solid var(--line); padding:10px 12px; font-size:15px; text-align:left;
+}
+table.info th{ width:34%; font-weight:500; background:transparent;}
+.btn{
+display:block; width:100%; min-height:52px;
+border:1.5px solid var(--line); background:var(--ink); color:var(--paper);
+font-size:17px; font-weight:700; letter-spacing:.2em; padding:12px;
+}
+.btn:active{ opacity:.85;}
+.btn.ghost{ background:var(--paper); color:var(--ink); letter-spacing:.1em; font-weight:500;}
+.btn.ghost:disabled{ opacity:.32; cursor:default;}
+.prev-link{
+display:inline-block; margin-top:18px; padding:8px 4px;
+background:none; border:none; text-align:left;
+font-size:13.5px; color:var(--line-thin); letter-spacing:.05em;
+}
+.prev-link:active{ color:var(--ink-soft);}
+
+/* ---------- Quiz ---------- */
+.quiz-head{
+display:flex; justify-content:space-between; align-items:baseline;
+border-bottom:1.5px solid var(--line); padding-bottom:8px; margin:18px 0 6px;
+}
+.quiz-head .prog{ font-size:15px;}
+.quiz-head .dept{ font-size:13px; color:var(--ink-soft); letter-spacing:.2em;}
+.progress-track{ height:4px; border:1px solid var(--line); margin:10px 0 26px;}
+.progress-fill{ height:100%; background:var(--ink); width:0%; transition:width .25s ease;}
+@media (prefers-reduced-motion: reduce){.progress-fill{ transition:none;}}
+.q-num{ font-size:13px; color:var(--ink-soft); letter-spacing:.25em; margin:0 0 8px;}
+.q-text{ font-size:21px; font-weight:700; line-height:1.5; margin:0 0 24px;}
+.opt{
+display:block; width:100%; text-align:left;
+border:1.5px solid var(--line); background:var(--paper); color:var(--ink);
+font-size:16.5px; line-height:1.55; padding:16px 16px; margin:0 0 14px; min-height:56px;
+}
+.opt:active{ background:var(--ink); color:var(--paper);}
+.opt.selected{ background:var(--ink); color:var(--paper);}
+.opt .opt-tag{ font-family:var(--mono); font-size:13px; margin-right:10px;}
+
+/* ---------- Result ---------- */
+.name-zone{ position:relative; margin:26px 0 4px; padding-right:8px;}
+/* 字号以最长结论名「全面低迷，建议静养」(9 字) 为基准统一设定：8vw 保证它在手机宽度下恰好一行放下，10 个结论名共用同一字号、不逐个缩放；桌面封顶 44px，仍是结果页最醒目的元素 */
+.type-name{ font-size:clamp(24px, 8vw, 44px); font-weight:900; line-height:1.2; letter-spacing:.03em; margin:0; white-space:nowrap;}
+.stamp{
+position:absolute; top:-42px; right:2px;
+color:var(--red); border:2.5px solid var(--red);
+padding:5px 12px 6px; font-size:19px; font-weight:900; letter-spacing:.18em;
+transform:rotate(-9deg); background:transparent; white-space:nowrap;
+box-shadow:inset 0 0 0 1.5px var(--paper), inset 0 0 0 3px var(--red);
+opacity:.92;
+}
+.sec-label{
+display:flex; align-items:center; gap:9px;
+font-size:15.5px; font-weight:900; letter-spacing:.22em; color:var(--ink);
+border-bottom:1.5px solid var(--ink); padding-bottom:7px; margin:42px 0 16px;
+}
+.sec-label::before{
+content:""; flex:none; width:10px; height:10px; background:var(--ink);
+}
+.verdict{ font-size:17.5px; line-height:1.85; margin:0; text-align:justify;}
+.body-text{ font-size:16px; line-height:1.85; margin:0; text-align:justify;}
+.blessing{ font-size:17px; line-height:1.85; margin:0; text-align:justify;}
+.prob-line{ font-size:16px; margin:22px 0 0;}
+.prob-line .p-num{ font-size:20px; font-weight:600;}
+.fine-print{ font-size:12px; color:var(--ink-soft); margin:18px 0 0;}
+/* dept sections */
+.dept-block{ border:1px solid var(--line); padding:14px 14px 15px; margin:0 0 14px;}
+.dept-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+.dept-name{ font-size:14px; color:var(--ink-soft); letter-spacing:.2em;}
+.dept-word{ font-size:19px; font-weight:900; letter-spacing:.05em;}
+.dept-motif{ margin:9px 0 2px;}
+.dept-idx{ display:flex; justify-content:space-between; align-items:baseline; margin-top:8px;}
+.dept-idx .lbl{ font-size:13px; color:var(--ink-soft); letter-spacing:.15em;}
+.dept-idx .num{ font-size:18px; font-weight:600;}
+.dept-bar{ height:7px; border:1px solid var(--line); margin-top:6px;}
+.dept-bar i{ display:block; height:100%; background:var(--ink);}
+.dept-verdict{ font-size:15px; line-height:1.75; margin:10px 0 0; text-align:justify;}
+.barcode-zone{ margin:26px 0 0;}
+.barcode-zone svg{ display:block; width:196px; height:52px;}
+.barcode-code{ font-size:12.5px; color:var(--ink-soft); letter-spacing:.3em; margin-top:5px;}
+.btn-row{ margin-top:28px; display:grid; gap:12px;}
+.btn-row .btn{ letter-spacing:.12em;}
+.foot-link{ text-align:center; margin:14px 0 0; font-size:13px;}
+.foot-link a{ color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; padding:10px 6px; display:inline-block;}
+
+/* ---------- Modal / toast ---------- */
+.modal{
+position:fixed; inset:0; background:rgba(20,20,20,.72);
+display:none; align-items:flex-start; justify-content:center;
+overflow-y:auto; padding:22px 14px; z-index:50;
+}
+.modal.open{ display:flex;}
+.modal-box{ background:var(--paper); border:1.5px solid var(--line); max-width:440px; width:100%; padding:16px;}
+.modal-box img{ width:100%; display:block; border:1px solid var(--line-thin);}
+.modal-box p{ font-size:13.5px; color:var(--ink-soft); margin:12px 0; text-align:center;}
+.toast{
+position:fixed; left:50%; bottom:34px; transform:translateX(-50%);
+background:var(--ink); color:var(--paper); font-size:14.5px;
+padding:11px 20px; display:none; z-index:60; white-space:nowrap;
+}
+.toast.show{ display:block;}
+[hidden]{ display:none!important;}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= COVER ================= -->
+<section id="screen-cover" class="sheet">
+<div class="report-head">
+<span class="rh-title">综合检测报告</span>
+<span class="rh-dept">综合科</span>
+</div>
+<p class="rh-en">GENERAL CHECKUP REPORT</p>
+<p class="rh-proj">检验项目：综合体检</p>
+<svg class="scan" viewBox="0 0 720 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+<h1 class="cover-title">综合体检</h1>
+<p class="cover-sub">事业、恋爱、财运，一次查清</p>
+<table class="info">
+<tr><th>科室</th><td>综合科</td></tr>
+<tr><th>检测方法</th><td>狗仔盯梢的一天</td></tr>
+<tr><th>检测数量</th><td><span class="mono">22</span> 题</td></tr>
+</table>
+<button class="btn" id="btn-start" type="button">开始体检</button>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="screen-quiz" class="sheet" hidden>
+<div class="report-head">
+<span class="rh-title">综合检测报告</span>
+<span class="rh-dept">综合科</span>
+</div>
+<p class="rh-en">GENERAL CHECKUP REPORT</p>
+<div class="quiz-head">
+<span class="prog mono" id="prog-text">第 01 / 22 题</span>
+<span class="dept">狗仔盯梢中</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+<p class="q-num" id="q-num">QUESTION 01</p>
+<p class="q-text" id="q-text"></p>
+<div id="q-opts"></div>
+<button class="prev-link" id="btn-prev" type="button">重新挂号</button>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="screen-result" class="sheet" hidden>
+<div class="report-head">
+<span class="rh-title">综合检测报告</span>
+<span class="rh-dept">综合科</span>
+</div>
+<p class="rh-en">GENERAL CHECKUP REPORT</p>
+<svg class="scan" viewBox="0 0 720 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<p class="sec-label" style="margin-top:26px;">总 检 结 论</p>
+<div class="name-zone" style="margin-top:16px;">
+<h2 class="type-name" id="r-name"></h2>
+<div class="stamp" id="r-stamp"></div>
+</div>
+
+<p class="prob-line">概率 <span class="p-num mono" id="r-prob"></span></p>
+<p class="verdict" id="r-verdict" style="margin-top:14px;"></p>
+
+<p class="sec-label">三 科 明 细</p>
+<div id="r-depts"></div>
+
+<p class="sec-label">综 合 判 词</p>
+<p class="body-text" id="r-summary"></p>
+
+<p class="sec-label">寄 语</p>
+<p class="blessing" id="r-blessing"></p>
+
+<p class="fine-print">本报告仅供娱乐参考</p>
+
+<div class="btn-row">
+<button class="btn ghost" id="btn-again" type="button">再测一次</button>
+<button class="btn" id="btn-save" type="button">保存结果图</button>
+<button class="btn ghost" id="btn-share" type="button">分享给朋友</button>
+</div>
+
+<div class="barcode-zone">
+<svg id="r-barcode" viewBox="0 0 196 52" aria-hidden="true"></svg>
+<div class="barcode-code mono">YSTJZX-ZONGHETIJIAN</div>
+</div>
+
+<p class="foot-link"><a href="https://xiansuanzhang.github.io/tijian/" target="_blank" rel="noopener">体检中心 · 其他项目</a></p>
+</section>
+</main>
+
+<!-- result image modal -->
+<div class="modal" id="img-modal" role="dialog" aria-modal="true">
+<div class="modal-box">
+<img id="result-img" alt="综合体检结果图" />
+<p id="modal-hint">长按图片保存到相册，或点下方按钮下载。</p>
+<button class="btn" id="btn-download" type="button">下载图片</button>
+<button class="btn ghost" id="btn-close-modal" type="button" style="margin-top:10px;">关闭</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+"use strict";
+/* ================= DATA ================= */
+// 题目与计分按《综合科内容稿 v1》：选项为源顺序，展示时打乱、计分跟内容走。
+// 计分记号：dept 0=牛马 N / 1=恋爱 L / 2=财神 C；pts 为分值（0 表示不计分）；w 为权重，锚点题 ×2。
+// 顺序为出题顺序：Q1–Q13、调味 T1、Q14–Q20、调味 T2，共 22 题，固定顺序。
+var QUESTIONS = [
+{ w:1, q:"早上闹钟响的那一刻，你的第一反应是？", opts:[[0,2,"秒醒，今天还有一堆事等着我"],[-1,0,"再睡五分钟，就五分钟"],[1,2,"先摸手机，看看昨晚有没有人找我"],[2,2,"先看一眼账户余额，清醒一下"]]},
+{ w:1, q:"周一早上打开工作群，看到 99+，你？", opts:[[0,2,"深吸一口气，从第一条开始爬楼"],[0,1,"先看有没有 @我的，没有就当无事发生"],[-1,0,"截图发给朋友吐槽，这日子没法过了"],[-1,0,"心如止水，我的命也是命"]]},
+{ w:1, q:"出门前照镜子，你会对今天的自己说？", opts:[[0,1,"今天也要支棱起来"],[-1,0,"凑合看吧，反正熟人都不在意"],[1,1,"今天这身，说不定能遇见点什么"],[2,1,"今天这身不便宜，得值回票价"]]},
+{ w:1, q:"通勤路上，你一般在？", opts:[[0,2,"回消息、排今天的活儿"],[-1,0,"听歌发呆，灵魂还没跟上身体"],[1,1,"刷手机，看看大家都在干嘛"],[2,2,"看行情、看新闻，钱的事不能断线"]]},
+{ w:2, q:"发工资那天，你最爽的瞬间是？", opts:[[2,2,"听说某个行业要起飞，连夜研究准备上车"],[2,1,"工资准时到账，房租水电自动扣完，还剩不少"],[2,1,"朋友拉我入伙一个小项目，说能分钱"],[2,2,"有人出钱买我的手艺和作品，靠本事吃饭真香"]]},
+{ w:1, q:"上午过半，你的状态最像？", opts:[[0,2,"全速运转，谁都别想打断我"],[0,1,"正常营业，不好不坏"],[-1,0,"干一会儿活，走一会儿神"],[-1,0,"已经在想中午吃什么了"]]},
+{ w:2, q:"对方跟朋友聚会，一晚上没给你发消息，你？", opts:[[1,2,"主动问一句，确认人还在线"],[1,1,"有点在意，但忍住没问"],[-1,0,"正好，我也忙着自己的事"],[-1,0,"没对象，下一题"]]},
+{ w:1, q:"午饭时间，你的饭搭子哲学是？", opts:[[0,1,"谁快跟谁，吃饭是给下午充电"],[1,1,"固定搭子，边吃边聊八卦"],[-1,0,"一个人吃，清净，还能刷会儿手机"],[2,1,"哪家划算吃哪家，团购券先行"]]},
+{ w:1, q:"下午三点，困意袭来，你？", opts:[[0,2,"咖啡续上，继续干"],[0,1,"站起来走一圈，假装很忙"],[-1,0,"找搭子下楼摸鱼"],[2,1,"打开购物软件提提神"]]},
+{ w:1, q:"快下班了，领导突然说「来个会」，你？", opts:[[0,2,"抱起电脑就走，会上还主动发言"],[0,1,"人在会议室，魂在回家路上"],[-1,0,"先看看谁还没走，找个伴儿"],[2,1,"算一下今天的加班费够不够一杯奶茶"]]},
+{ w:1, q:"下班路上，你的脑子里在？", opts:[[0,2,"复盘今天，还有什么没收尾"],[2,1,"想想晚上吃什么，犒劳一下自己"],[1,2,"给想联系的人发条消息"],[-1,0,"什么也不想，放空是正经事"]]},
+{ w:2, q:"假如凭空多出一万块，你的第一反应是？", opts:[[2,2,"先存起来，谁也不告诉"],[2,2,"研究一下有什么能钱生钱的路子"],[2,1,"请朋友搓一顿，开心最重要"],[2,1,"买点一直想要的东西，快乐不能等"]]},
+{ w:1, q:"晚饭后到睡前，这段时间通常？", opts:[[0,2,"还在处理白天没弄完的事"],[1,2,"和人聊天、打电话，或者出门见人"],[2,2,"研究副业、行情、二手平台，总想再搞点什么"],[-1,0,"彻底躺平，刷到困为止"]]},
+{ flavor:true, q:"在体检中心大厅里，你最想先挂哪个科？", opts:["牛马科，看看我到底是什么成分","恋爱脑科，查查我的信号","财神科，看看我的财运格局","都不想挂，我是被拉来的"]},
+{ w:2, q:"第一次约会，你最在意的是什么？", opts:[[1,1,"对方守不守时、靠不靠谱"],[1,2,"聊得来不来电"],[2,1,"这顿谁买单、贵不贵"],[-1,0,"无所谓，主要是出门透透气"]]},
+{ w:1, q:"周末如果完全没安排，你会？", opts:[[0,1,"主动给自己找点事学、找点活干"],[1,2,"约人出门，闲着也是闲着"],[2,1,"逛逛市集和二手店，万一捡漏呢"],[-1,0,"睡到自然醒，醒了再说"]]},
+{ w:1, q:"朋友突然约你出门，你的内心？", opts:[[0,1,"先看日程，冲突了就下次"],[1,2,"走！正好想见人了"],[2,1,"先问去哪、贵不贵"],[-1,0,"床已经把我封印了"]]},
+{ w:1, q:"手机电量和你的电量，哪个先见底？", opts:[[-1,0,"我的电量，手机比我耐用"],[0,1,"手机的，我还能再撑"],[1,1,"一起见底，一起充电"],[2,1,"都不见底，我有充电宝，也有存款垫底"]]},
+{ w:1, q:"最近一次让你笑出声的事，是？", opts:[[0,1,"工作上一个难题终于被我搞定了"],[1,2,"和喜欢的人聊天，对方回了个好笑的"],[2,2,"抢到了便宜好东西，薅到了羊毛"],[-1,0,"想不起来了，最近笑点有点高"]]},
+{ w:1, q:"如果今年还剩一个愿望名额，你许？", opts:[[0,2,"升职加薪，事业再上一个台阶"],[1,2,"遇到对的人，或者和现在的人好好的"],[2,2,"暴富，不解释"],[-1,0,"睡个好觉就行，要求不高"]]},
+{ w:1, q:"睡前最后一件事，你通常是？", opts:[[0,2,"列明天的待办，安排得明明白白"],[1,1,"和人道晚安，没对象的和手机道"],[2,2,"看一眼今天的账和余额"],[-1,0,"把手机扔远点，强行下线"]]},
+{ flavor:true, q:"如果体检报告只能留一句话，你希望是？", opts:["一切正常，继续保持","问题不大，开心最重要","建议复查，明年再看","本报告仅供娱乐，认真你就输了"]}
+];
+
+// 总检结论（文案按内容稿）；prob 为 100 万次随机模拟真实概率等比例缩放后的展示值（最高者 7.90%），按结论固定。
+// 索引：0 搞钱独高 1 牛马独高 2 恋爱独高 3 都高 4 均衡 5 都低 6 恋爱低 7 牛马低 8 财神低 9 转诊
+var CONCLUSIONS = [
+{ name:"搞钱浓度超标", stamp:"浓度超标", prob:"6.13",
+verdict:"抽血结果显示，你血液里的搞钱浓度严重超标，其他指标都得给它让路。你理想的生活，先得有钱垫底",
+summary:"三科会诊一致认为：你的生活重心不在别处，就在钱包上。这不是贪，是清醒——你比谁都明白，钱能解决的那部分人生，先解决。",
+blessing:"明年，浓度保持，账户见长，手头宽裕了，记得对身边的人也大方一点。"},
+{ name:"事业心肥大", stamp:"干劲过剩", prob:"5.65",
+verdict:"影像显示你的事业心异常肥大，已经挤压到恋爱和钱包的空间。满脑子搞上去，其他事靠边站",
+summary:"你的日子是围着「往上走」转的，恋爱和钱包都得排队。肥大不可怕，怕的是只长个头不长根基。",
+blessing:"明年，把节奏稳住，事业心配上好身体，才是完全体。"},
+{ name:"恋爱脑亢进", stamp:"信号亢进", prob:"6.53",
+verdict:"心电图显示恋爱信号亢进，全是小剧场。日子过得热乎比什么都强，对象就是你的主治医生",
+summary:"你的生活重心明晃晃写在心电图上：有人陪、有回应，日子才算数。亢进不是病，是你把热乎看得比什么都重。",
+blessing:"明年，信号继续满格，也别忘了给自己的生活留一格电。"},
+{ name:"各项指标爆表", stamp:"全面爆表", prob:"2.68",
+verdict:"三科全部高位运行，事业感情钱包一个没落下。医生提醒：爆表虽爽，注意别把自己烧坏",
+summary:"事业、感情、钱包三线全开，你是那种把日子过成满格的人。爆表说明上限高，也提醒你别长期红线运行。",
+blessing:"明年，继续全开，但给自己留一点空白，满格的人生也需要透气。"},
+{ name:"未见异常", stamp:"未见异常", prob:"5.17",
+verdict:"三科指标都在正常范围，雨露均沾，挑不出毛病。继续保持，定期复查",
+summary:"你不偏科：事业稳住，感情在线，钱包也没掉队。这种均衡最难得，也最容易被低估。",
+blessing:"明年，保持这个配比，日子会自己往好里走。"},
+{ name:"全面低迷，建议静养", stamp:"建议静养", prob:"2.10",
+verdict:"各项指标集体低迷，不是坏了，是没开机。先好好歇着，电充满了再说",
+summary:"三科都在省电，不代表你不行，是这一阵真的累了。低迷是身体的提示，不是人生的定论。",
+blessing:"先把觉睡够、饭吃好，电充满了，想搞的事自然会回来敲门。"},
+{ name:"恋爱信号未检出", stamp:"信号缺失", prob:"1.74",
+verdict:"事业和钱包都在涨，唯独恋爱信号本次未检出。不是没有，是你没往那儿使劲",
+summary:"你把日子过成了事业和钱包的双人舞，恋爱那一栏空着。不是检不出，是你压根没给它排号。",
+blessing:"明年，试着给生活留一个信号窗口——万一呢，缘分这东西，就爱敲没防备的门。"},
+{ name:"事业心发育不良", stamp:"发育不良", prob:"1.94",
+verdict:"恋爱和搞钱都发育得不错，事业心还停在儿童期。不急，它可能只是起步晚",
+summary:"感情和钱包都长势不错，唯独事业心还在慢慢长个儿。它不是缺席，只是你的优先级把它排在了后面。",
+blessing:"明年，给事业心留一点阳光和养分，它起步晚，花期可能更长。"},
+{ name:"钱包掉线中", stamp:"钱包掉线", prob:"2.19",
+verdict:"事业恋爱双在线，钱包长期掉线。钱不是不来，是你没给它留窗口",
+summary:"事业和恋爱都热热闹闹，只有钱包安安静静。钱不是不来，是你忙着过日子，没顾上给它开门。",
+blessing:"明年，给钱包留个窗口：进账先存一笔，剩下的日子照样热闹。"},
+{ name:"建议转诊", stamp:"建议转诊", prob:"7.90",
+verdict:"本院三科都看不出明确毛病，也找不出明显重心——你的生活藏得太深，建议转诊到时间那里，慢慢看",
+summary:"本院三科翻遍了你的报告，也没圈出一个明确的重心——你把日子过得太均匀，又太有自己的章法，仪器读不懂。",
+blessing:"不用急着定义自己，时间那位医生看得最准，慢慢来，答案会自己浮出来。"}
+];
+
+// 三科分节：状态词三档（高/中/低）与分科判词，motif 为各科母题
+var DEPTS = [
+{ name:"牛马科", motif:"barcode", words:["超负荷运转","稳定输出","低功耗待机"],
+verdicts:[
+"工时拉满，油门焊死，身体在催你踩刹车，你在研究怎么把刹车拆了。",
+"不慌不忙，该干的活一件没落下，牛马本马看了都点头。",
+"不是没电，是省电模式开太久了——先充上电，再谈搞事业。"]},
+{ name:"恋爱脑科", motif:"ecg", words:["信号满格","信号稳定","飞行模式"],
+verdicts:[
+"信号强到不用搜网，喜欢和被喜欢都在线，心动这件事你没输过。",
+"不吵不闹，稳稳地连着，感情这格信号，够用且长效。",
+"不是没人连，是你把开关关了。想连的时候，自己打开就行。"]},
+{ name:"财神科", motif:"kline", words:["涨势喜人","横盘整理","低位蓄势"],
+verdicts:[
+"一路飘红，势头正旺，记得逢高留一手，落袋的才是你的。",
+"不涨不跌，稳住盘面，攒够筹码，等一阵属于自己的风。",
+"位置是低了点，但低位才有空间——先把赚钱的本事磨亮，行情会轮到你。"]}
+];
+// 第二名「篡位」提示里用的科名口径
+var CHASE_LABEL = ["事业心","恋爱脑","搞钱浓度"];
+
+var SHARE_URL = "https://xiansuanzhang.github.io/zonghe/";
+var CENTER_URL = "https://xiansuanzhang.github.io/tijian/";
+
+function gcTrack(path, title){
+try {
+if (window.goatcounter && typeof window.goatcounter.count === "function") {
+window.goatcounter.count({ path: path, title: title, event: true });
+}
+} catch (e) {}
+}
+
+/* ================= MOTIFS ================= */
+function seededRand(seed){
+var s = seed;
+return function(){ s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648;};
+}
+function ecgD(width, height){
+var mid = height / 2, beat = 90, d = "M0 " + mid, x = 0;
+function seg(dx, dy){ x += dx; d += " L" + x.toFixed(1) + " " + (mid + dy).toFixed(1);}
+while (x < width){
+seg(beat * 0.22, 0); seg(beat * 0.07, -height * 0.14); seg(beat * 0.07, 0);
+seg(beat * 0.10, 0); seg(beat * 0.045, height * 0.10); seg(beat * 0.05, -height * 0.42);
+seg(beat * 0.05, height * 0.16); seg(beat * 0.045, 0);
+seg(beat * 0.10, 0); seg(beat * 0.07, -height * 0.16); seg(beat * 0.07, 0);
+seg(beat * 0.135, 0);
+}
+return d;
+}
+function klineParts(x0, W, H, seed){
+var rnd = seededRand(seed);
+var n = Math.max(8, Math.round(W / 27)), step = W / n, bw = step * 0.52;
+var price = H * 0.58, parts = "";
+for (var i = 0; i < n; i++){
+var open = price;
+var close = open + (rnd() - 0.5) * H * 0.36 + (H * 0.46 - open) * 0.10;
+close = Math.max(3, Math.min(H - 4, close));
+var hi = Math.min(open, close) - rnd() * 4;
+var lo = Math.max(open, close) + rnd() * 4;
+var cx = x0 + i * step + step / 2;
+var cls = close <= open? "up": "dn";
+var top = Math.min(open, close), bot = Math.max(open, close);
+parts += '<line class="wick ' + cls + '" x1="' + cx.toFixed(1) + '" y1="' + hi.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + lo.toFixed(1) + '"/>';
+parts += '<rect class="' + cls + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2.2, bot - top).toFixed(1) + '"/>';
+price = close;
+}
+return parts;
+}
+function buildKline(svg, seed){
+svg.innerHTML = '<line class="base" x1="0" y1="33" x2="720" y2="33"/>' + klineParts(0, 720, 34, seed);
+}
+function buildScanline(svg){
+// 综合科母题：全身扫描线——一条细横线，均匀刻度，中间一道红色竖直扫描光束
+var midY = 22, parts = "";
+for (var tx = 10; tx <= 710; tx += 20){
+var major = ((tx - 10) / 20) % 5 === 0;
+var half = major? 9: 5.5;
+parts += '<line x1="' + tx + '" y1="' + (midY - half) + '" x2="' + tx + '" y2="' + (midY + half) + '" stroke="#141414" stroke-width="1.3"/>';
+}
+parts += '<line x1="0" y1="' + midY + '" x2="720" y2="' + midY + '" stroke="#141414" stroke-width="1.3"/>';
+parts += '<rect x="357" y="1" width="6" height="42" fill="#c0272d"/>';
+parts += '<rect x="359.4" y="1" width="1.2" height="42" fill="#fcfcf6" opacity="0.55"/>';
+svg.innerHTML = parts;
+}
+document.querySelectorAll(".scan").forEach(function(svg){ buildScanline(svg);});
+
+/* result barcode */
+(function(){
+var rnd = seededRand(2026);
+var parts = "", x = 0;
+while (x < 188){
+var w = 1.5 + rnd() * 3.6;
+if (rnd() > 0.42) parts += '<rect x="' + x.toFixed(1) + '" y="0" width="' + w.toFixed(1) + '" height="52" fill="#141414"/>';
+x += w + 1.2 + rnd() * 2.2;
+}
+document.getElementById("r-barcode").innerHTML = parts;
+})();
+
+/* ================= SCORING / JUDGE ================= */
+// 校准常数由 40 万次随机模拟统计得到（三科得分率的均值/标准差），判定顺序按内容稿：
+// 都高 → 都低 → 均衡 → 两高一低 → 独高 → 建议转诊。
+var MAXS = [26, 27, 30];
+var MEAN = [0.2885, 0.2871, 0.3834];
+var SD = [0.1113, 0.1265, 0.0986];
+var TOTMAX = 45;
+function computeScores(answers){
+var s = [0, 0, 0], tot = 0;
+QUESTIONS.forEach(function(q, qi){
+var ai = answers[qi];
+if (ai == null || q.flavor) return;
+var o = q.opts[ai];
+if (o[0] >= 0){ s[o[0]] += o[1] * q.w; tot += o[1] * q.w;}
+});
+return { scores: s, tot: tot };
+}
+function judge(scores, tot){
+var z = [0, 1, 2].map(function(d){ return (scores[d] / MAXS[d] - MEAN[d]) / SD[d];});
+var order = [0, 1, 2].map(function(d){ return { d: d, v: z[d] };}).sort(function(a, b){ return b.v - a.v;});
+var mx = order[0].v, md = order[1].v, mn = order[2].v;
+var level = tot / TOTMAX, spread = mx - mn;
+var idx;
+if (level >= 0.68 && spread <= 1.6) idx = 3;
+else if (level <= 0.48 && spread <= 1.6) idx = 5;
+else if (spread <= 0.95) idx = 4;
+else {
+var lows = [0, 1, 2].filter(function(d){ return z[d] <= -0.55;});
+var highs = [0, 1, 2].filter(function(d){ return z[d] >= 0.35;});
+if (lows.length === 1 && highs.length === 2){
+idx = lows[0] === 1? 6: (lows[0] === 0? 7: 8);
+} else if (mx >= 0.55 && mx - md >= 0.45){
+idx = order[0].d === 2? 0: (order[0].d === 0? 1: 2);
+} else idx = 9;
+}
+// 第二名紧随其后提示：独高与爆表时，第一名领先不多则点名第二名
+var note = null;
+if ((idx <= 3) && order[0].v > order[1].v && (order[0].v - order[1].v) <= 0.8){
+note = CHASE_LABEL[order[1].d];
+}
+var tiers = z.map(function(v){ return v >= 0.55? 0: (v <= -0.55? 2: 1);});
+var ratios = scores.map(function(s, d){ return s / MAXS[d];});
+return { idx: idx, z: z, order: order, note: note, tiers: tiers, ratios: ratios };
+}
+
+/* ================= STATE / FLOW ================= */
+var state = null;
+function freshState(){
+return { idx: 0, answers: QUESTIONS.map(function(){ return null;}), result: null, judged: null };
+}
+state = freshState();
+
+var $ = function(id){ return document.getElementById(id);};
+var isWeChat = /MicroMessenger/i.test(navigator.userAgent || "");
+var isMobile = isWeChat || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 0 && Math.min(window.screen.width, window.screen.height) < 820);
+if (isMobile){
+// 手机（含 iOS 与微信）：不走文件下载，只出图让用户长按保存到相册；下载按钮仅桌面浏览器保留
+var mDlBtn = $("btn-download");
+if (mDlBtn) mDlBtn.hidden = true;
+var mHint = $("modal-hint");
+if (mHint) mHint.textContent = "长按图片保存到相册";
+}
+function show(screen){
+["cover","quiz","result"].forEach(function(s){ $("screen-" + s).hidden = s!== screen;});
+window.scrollTo(0, 0);
+}
+function pad2(n){ return (n < 10? "0": "") + n;}
+
+function renderQuestion(){
+var item = QUESTIONS[state.idx];
+$("prog-text").textContent = "第 " + pad2(state.idx + 1) + " / " + QUESTIONS.length + " 题";
+$("prog-fill").style.width = (state.idx / QUESTIONS.length * 100) + "%";
+$("q-num").textContent = "QUESTION " + pad2(state.idx + 1);
+$("q-text").textContent = item.q;
+var order = item.opts.map(function(_, i){ return i;});
+for (var i = order.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+}
+var prev = state.answers[state.idx];
+var box = $("q-opts");
+box.innerHTML = "";
+order.forEach(function(oi, i){
+var opt = item.opts[oi];
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt" + (prev === oi? " selected": "");
+b.innerHTML = '<span class="opt-tag">' + "ABCD"[i] + ".</span>";
+b.appendChild(document.createTextNode(item.flavor? opt: opt[2]));
+b.addEventListener("click", function(){ answer(oi);});
+box.appendChild(b);
+});
+$("btn-prev").textContent = state.idx === 0? "重新挂号": "← 上一题";
+}
+function answer(oi){
+state.answers[state.idx] = oi;
+state.idx++;
+if (state.idx >= QUESTIONS.length){ finish();}
+else renderQuestion();
+}
+function goBack(){
+if (state.idx <= 0) return;
+state.idx--;
+renderQuestion();
+}
+function finish(){
+$("prog-fill").style.width = "100%";
+var cs = computeScores(state.answers);
+var j = judge(cs.scores, cs.tot);
+state.result = j.idx;
+state.judged = j;
+gcTrack("zonghe/complete/" + CONCLUSIONS[j.idx].name, "完成-" + CONCLUSIONS[j.idx].name);
+renderResult();
+show("result");
+}
+function motifHTML(dept){
+if (dept.motif === "barcode") return '<div class="barcode-strip"></div>';
+if (dept.motif === "ecg") return '<svg class="ecg" viewBox="0 0 720 26" preserveAspectRatio="none" aria-hidden="true"><path d="' + ecgD(720, 26) + '"/></svg>';
+return '<svg class="kline" viewBox="0 0 720 34" preserveAspectRatio="none" aria-hidden="true"></svg>';
+}
+function renderResult(){
+var c = CONCLUSIONS[state.result], j = state.judged;
+$("r-name").textContent = c.name;
+$("r-stamp").textContent = c.stamp;
+$("r-prob").textContent = c.prob + "%";
+var verdict = c.verdict;
+if (j.note) verdict += "。但" + j.note + "紧随其后，随时可能篡位";
+$("r-verdict").textContent = verdict;
+var box = $("r-depts");
+box.innerHTML = "";
+DEPTS.forEach(function(dept, d){
+var tier = j.tiers[d];
+var indexVal = Math.round(j.ratios[d] * 100);
+var block = document.createElement("div");
+block.className = "dept-block";
+block.innerHTML =
+'<div class="dept-head"><span class="dept-name">' + dept.name + '</span>' +
+'<span class="dept-word">' + dept.words[tier] + '</span></div>' +
+'<div class="dept-motif">' + motifHTML(dept) + '</div>' +
+'<div class="dept-idx"><span class="lbl">状态指数</span><span class="num mono">' + indexVal + '</span></div>' +
+'<div class="dept-bar"><i style="width:' + indexVal + '%"></i></div>' +
+'<p class="dept-verdict">' + dept.verdicts[tier] + '</p>';
+box.appendChild(block);
+var kl = block.querySelector(".kline");
+if (kl) buildKline(kl, 2026 + d * 137);
+});
+$("r-summary").textContent = c.summary;
+$("r-blessing").textContent = c.blessing;
+}
+
+/* ================= SHARE / TOAST ================= */
+var toastTimer = null;
+function toast(msg){
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2400);
+}
+$("btn-share").addEventListener("click", function(){
+gcTrack("zonghe/share", "点分享");
+var c = CONCLUSIONS[state.result];
+var text = "我的总检结论是「" + c.name + "」，总章：" + c.stamp + "。你也来做个综合体检";
+if (navigator.share){
+navigator.share({ title: "综合体检", text: text, url: SHARE_URL}).catch(function(){});
+} else if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text + " " + SHARE_URL).then(function(){ toast("已复制，去发给朋友吧");}, function(){ toast("复制失败，长按结果图保存也行");});
+} else {
+toast("当前环境不支持分享，保存结果图发给朋友吧");
+}
+});
+
+/* ================= RESULT IMAGE (Canvas) ================= */
+function wrapLines(ctx, text, maxWidth){
+var lines = [], cur = "";
+for (var i = 0; i < text.length; i++){
+var ch = text[i];
+if (ctx.measureText(cur + ch).width > maxWidth && cur){ lines.push(cur); cur = ch;}
+else cur += ch;
+}
+if (cur) lines.push(cur);
+return lines;
+}
+function drawBarcodeCanvas(ctx, x, y, w, h, seed){
+var rnd = seededRand(seed);
+ctx.save(); ctx.fillStyle = "#141414";
+var bx = x;
+while (bx < x + w){
+var bw = 2 + rnd() * 5;
+if (rnd() > 0.42) ctx.fillRect(bx, y, bw, h);
+bx += bw + 2 + rnd() * 3;
+}
+ctx.restore();
+}
+function drawECGCanvas(ctx, x, y, w, h, color, lw){
+var mid = y + h / 2, beat = w / 8, px = x;
+ctx.save();
+ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.lineCap = "round";
+ctx.beginPath(); ctx.moveTo(px, mid);
+function seg(dx, dy){ px += dx; ctx.lineTo(px, mid + dy);}
+while (px < x + w - beat){
+seg(beat * 0.22, 0); seg(beat * 0.07, -h * 0.14); seg(beat * 0.07, 0);
+seg(beat * 0.10, 0); seg(beat * 0.045, h * 0.10); seg(beat * 0.05, -h * 0.42);
+seg(beat * 0.05, h * 0.16); seg(beat * 0.045, 0);
+seg(beat * 0.10, 0); seg(beat * 0.07, -h * 0.16); seg(beat * 0.07, 0);
+seg(beat * 0.135, 0);
+}
+ctx.lineTo(x + w, mid);
+ctx.stroke(); ctx.restore();
+}
+function drawKlineCanvas(ctx, x, y, w, h, seed){
+var rnd = seededRand(seed);
+var n = 26, step = w / n, bw = step * 0.52;
+var price = y + h * 0.58;
+ctx.save();
+ctx.strokeStyle = "#9a9a8e"; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(x, y + h - 1); ctx.lineTo(x + w, y + h - 1); ctx.stroke();
+for (var i = 0; i < n; i++){
+var open = price;
+var close = open + (rnd() - 0.5) * h * 0.36 + (y + h * 0.46 - open) * 0.10;
+close = Math.max(y + 3, Math.min(y + h - 4, close));
+var hi = Math.min(open, close) - rnd() * 4;
+var lo = Math.max(open, close) + rnd() * 4;
+var cx = x + i * step + step / 2;
+var color = close <= open? "#c0272d": "#141414";
+ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.6;
+ctx.beginPath(); ctx.moveTo(cx, hi); ctx.lineTo(cx, lo); ctx.stroke();
+var top = Math.min(open, close), bot = Math.max(open, close);
+ctx.fillRect(cx - bw / 2, top, bw, Math.max(2.2, bot - top));
+price = close;
+}
+ctx.restore();
+}
+function drawScanCanvas(ctx, x, y, w, h){
+var midY = y + h / 2;
+ctx.save();
+ctx.strokeStyle = "#141414"; ctx.lineWidth = 1.4;
+for (var tx = x + 9; tx <= x + w - 9; tx += 18){
+var major = Math.round((tx - x - 9) / 18) % 5 === 0;
+var half = major? h * 0.21: h * 0.13;
+ctx.beginPath(); ctx.moveTo(tx, midY - half); ctx.lineTo(tx, midY + half); ctx.stroke();
+}
+ctx.beginPath(); ctx.moveTo(x, midY); ctx.lineTo(x + w, midY); ctx.stroke();
+ctx.fillStyle = "#c0272d";
+ctx.fillRect(x + w / 2 - 3, y + 1, 6, h - 2);
+ctx.fillStyle = "rgba(252,252,246,0.55)";
+ctx.fillRect(x + w / 2 - 0.6, y + 1, 1.2, h - 2);
+ctx.restore();
+}
+function drawQR(ctx, x, y, size){
+try {
+if (typeof qrcode!== "function") throw new Error("no qr lib");
+var qr = qrcode(0, "M");
+qr.addData(SHARE_URL);
+qr.make();
+var n = qr.getModuleCount(), cell = size / n;
+ctx.save();
+ctx.fillStyle = "#fff"; ctx.fillRect(x - 8, y - 8, size + 16, size + 16);
+ctx.fillStyle = "#141414";
+for (var r = 0; r < n; r++) for (var c2 = 0; c2 < n; c2++)
+if (qr.isDark(r, c2)) ctx.fillRect(x + c2 * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+ctx.restore();
+return true;
+} catch (e) {
+ctx.save();
+ctx.strokeStyle = "#141414"; ctx.lineWidth = 2; ctx.strokeRect(x, y, size, size);
+ctx.fillStyle = "#141414"; ctx.font = "600 22px " + MONO; ctx.textAlign = "center";
+ctx.fillText("QR", x + size / 2, y + size / 2 + 8);
+ctx.restore();
+return false;
+}
+}
+var SANS = '"Noto Sans SC","PingFang SC",sans-serif';
+var MONO = '"IBM Plex Mono",monospace';
+var imgDataURL = null;
+
+function buildImage(){
+var c = CONCLUSIONS[state.result], j = state.judged;
+var W = 750, S = 2;
+var INK = "#141414", RED = "#c0272d", SOFT = "#3d3d3d", THIN = "#9a9a8e";
+var L = 56, R = W - 56, CW = R - L;
+// 先量好所有段落的折行——结果页的每个板块都进图，一个不省，图长随内容走
+var mc = document.createElement("canvas").getContext("2d");
+var verdict = c.verdict;
+if (j.note) verdict += "。但" + j.note + "紧随其后，随时可能篡位";
+mc.font = "400 26.5px " + SANS;
+var verdictLines = wrapLines(mc, verdict, CW);
+var summaryLines = wrapLines(mc, c.summary, CW);
+var blessingLines = wrapLines(mc, c.blessing, CW);
+mc.font = "400 25px " + SANS;
+var deptLines = DEPTS.map(function(dept, d){ return wrapLines(mc, dept.verdicts[j.tiers[d]], CW - 36);});
+var deptH = deptLines.map(function(lines){ return 152 + lines.length * 40;});
+var deptTotal = deptH.reduce(function(a, b){ return a + b;}, 0) + 14 * DEPTS.length;
+// 总高 = 表头196 + 结论签54 + 结论名88 + 概率46 + 总检判词 + 间隔22 + 明细签54 + 三科块
+// + 判词签54 + 综合判词 + 间隔22 + 寄语签54 + 寄语 + 小字48 + 底栏(34+196)
+var H = 196 + 54 + 88 + 46 + verdictLines.length * 43 + 22 + 54 + 14 + deptTotal
++ 54 + summaryLines.length * 43 + 22 + 54 + blessingLines.length * 43
++ 48 + 34 + 196;
+var cv = document.createElement("canvas");
+cv.width = W * S; cv.height = H * S;
+var ctx = cv.getContext("2d");
+ctx.scale(S, S);
+ctx.fillStyle = "#fcfcf6"; ctx.fillRect(0, 0, W, H);
+ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.strokeRect(18, 18, W - 36, H - 36);
+// header
+ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+ctx.font = "900 37px " + SANS;
+ctx.fillText("综合检测报告", L, 92);
+ctx.font = "500 20px " + SANS; ctx.fillStyle = SOFT; ctx.textAlign = "right";
+ctx.fillText("综合科", R, 92);
+ctx.textAlign = "left";
+ctx.font = "500 16px " + MONO; ctx.fillStyle = THIN;
+ctx.fillText("GENERAL CHECKUP REPORT", L, 122);
+drawScanCanvas(ctx, L, 140, CW, 42);
+ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+ctx.beginPath(); ctx.moveTo(L, 196); ctx.lineTo(R, 196); ctx.stroke();
+var y = 196;
+function label(text){
+y += 54;
+ctx.fillStyle = INK; ctx.fillRect(L, y - 14, 11, 11);
+ctx.font = "900 21px " + SANS; ctx.fillStyle = INK; ctx.textAlign = "left";
+ctx.fillText(text, L + 20, y);
+ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+ctx.beginPath(); ctx.moveTo(L, y + 10); ctx.lineTo(R, y + 10); ctx.stroke();
+}
+function bodyLines(lines){
+ctx.font = "400 26.5px " + SANS; ctx.fillStyle = INK; ctx.textAlign = "left";
+lines.forEach(function(ln){ ctx.fillText(ln, L, y + 30); y += 43;});
+}
+// 总检结论 + 总章
+label("总 检 结 论");
+// 结论名字号以最长名「全面低迷，建议静养」为基准统一取 46px：9 字约 414px，与右侧总章并排仍一行放下，10 个名共用同一字号
+ctx.fillStyle = INK; ctx.font = "900 46px " + SANS;
+ctx.fillText(c.name, L, y + 62);
+var nameW = ctx.measureText(c.name).width;
+ctx.save();
+ctx.translate(Math.min(L + nameW + 84, R - 80), y + 36); ctx.rotate(-0.16);
+ctx.font = "900 30px " + SANS;
+var sw = ctx.measureText(c.stamp).width + 34;
+ctx.strokeStyle = RED; ctx.lineWidth = 3.5; ctx.strokeRect(-sw / 2, -34, sw, 56);
+ctx.lineWidth = 1.4; ctx.strokeRect(-sw / 2 + 5, -29, sw - 10, 46);
+ctx.fillStyle = RED; ctx.textAlign = "center";
+ctx.fillText(c.stamp, 0, 8);
+ctx.restore();
+ctx.textAlign = "left";
+y += 88;
+// 概率
+ctx.font = "400 24px " + SANS; ctx.fillStyle = INK;
+ctx.fillText("概率", L, y + 30);
+ctx.font = "600 30px " + MONO;
+ctx.fillText(c.prob + "%", L + 66, y + 31);
+y += 46;
+// 总检判词
+bodyLines(verdictLines);
+y += 22;
+// 三科明细：状态词 + 各科母题 + 状态指数 + 指数条 + 分科判词，逐科全画
+label("三 科 明 细");
+y += 14;
+DEPTS.forEach(function(dept, d){
+var tier = j.tiers[d];
+var indexVal = Math.round(j.ratios[d] * 100);
+var top = y, ih = deptH[d], ix = L + 18, iw = CW - 36;
+ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.strokeRect(L, top, CW, ih);
+ctx.font = "400 20px " + SANS; ctx.fillStyle = SOFT; ctx.textAlign = "left";
+ctx.fillText(dept.name, ix, top + 40);
+var nw = ctx.measureText(dept.name).width;
+ctx.font = "900 25px " + SANS; ctx.fillStyle = INK;
+ctx.fillText(dept.words[tier], ix + nw + 18, top + 41);
+if (dept.motif === "barcode") drawBarcodeCanvas(ctx, ix, top + 59, iw, 20, 2026);
+else if (dept.motif === "ecg") drawECGCanvas(ctx, ix, top + 54, iw, 26, RED, 2);
+else drawKlineCanvas(ctx, ix, top + 52, iw, 30, 2026 + d * 137);
+ctx.font = "400 17px " + SANS; ctx.fillStyle = SOFT;
+ctx.fillText("状态指数", ix, top + 110);
+ctx.font = "600 24px " + MONO; ctx.fillStyle = INK; ctx.textAlign = "right";
+ctx.fillText(String(indexVal), R - 18, top + 111);
+ctx.textAlign = "left";
+ctx.fillStyle = INK; ctx.fillRect(ix, top + 118, Math.max(0, iw * indexVal / 100), 6);
+ctx.strokeStyle = THIN; ctx.lineWidth = 1; ctx.strokeRect(ix, top + 118, iw, 6);
+ctx.font = "400 25px " + SANS; ctx.fillStyle = INK;
+deptLines[d].forEach(function(ln, li){ ctx.fillText(ln, ix, top + 152 + li * 40);});
+y += ih + 14;
+});
+// 综合判词
+label("综 合 判 词");
+bodyLines(summaryLines);
+// 寄语
+y += 22;
+label("寄 语");
+bodyLines(blessingLines);
+// 娱乐参考小字
+y += 48;
+ctx.font = "400 17px " + SANS; ctx.fillStyle = SOFT; ctx.textAlign = "left";
+ctx.fillText("本报告仅供娱乐参考", L, y);
+// 条形码（左）+ 编号 + 二维码（右）
+var by = y + 34;
+drawBarcodeCanvas(ctx, L, by, 218, 74, 2026);
+ctx.font = "500 17px " + MONO; ctx.fillStyle = SOFT;
+ctx.fillText("YSTJZX-ZONGHETIJIAN", L, by + 102);
+drawQR(ctx, R - 148, by - 6, 148);
+ctx.font = "400 17px " + SANS; ctx.fillStyle = INK; ctx.textAlign = "right";
+ctx.fillText("扫码做个综合体检", R, by + 172);
+ctx.textAlign = "left";
+return cv.toDataURL("image/png");
+}
+
+$("btn-save").addEventListener("click", function(){
+gcTrack("zonghe/save-image", "保存结果图");
+var btn = $("btn-save");
+btn.textContent = "生成中…";
+var ready = (document.fonts && document.fonts.ready)? document.fonts.ready: Promise.resolve();
+ready.then(function(){
+setTimeout(function(){
+try {
+imgDataURL = buildImage();
+$("result-img").src = imgDataURL;
+$("img-modal").classList.add("open");
+} catch (e) { toast("生成失败，再试一次");}
+btn.textContent = "保存结果图";
+}, 30);
+});
+});
+$("btn-download").addEventListener("click", function(){
+if (!imgDataURL) return;
+var a = document.createElement("a");
+a.href = imgDataURL;
+a.download = "综合体检.png";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+});
+$("btn-close-modal").addEventListener("click", function(){ $("img-modal").classList.remove("open");});
+$("img-modal").addEventListener("click", function(e){ if (e.target === this) this.classList.remove("open");});
+
+/* ================= WIRING ================= */
+$("btn-start").addEventListener("click", function(){
+gcTrack("zonghe/start", "开始体检");
+state = freshState();
+show("quiz");
+renderQuestion();
+});
+$("btn-prev").addEventListener("click", function(){
+if (state.idx === 0){
+window.location.assign(CENTER_URL);
+} else {
+goBack();
+}
+});
+$("btn-again").addEventListener("click", function(){
+state = freshState();
+show("cover");
+});
+// prevent double-tap zoom on rapid option taps
+document.addEventListener("dblclick", function(e){ e.preventDefault();}, { passive: false});
+</script>
+<script data-goatcounter="https://xiansuanzhang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
